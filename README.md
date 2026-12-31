@@ -3,21 +3,22 @@
 LimpiaMac analiza en paralelo las cachés y los archivos personales de tu Mac. Revisa cuánto
 ocupa cada categoría, compara duplicados y decide qué eliminar antes de confirmar.
 
-**[Descargar LimpiaMac 1.5.0 para macOS](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.0/LimpiaMac-1.5.0-universal.dmg)** ·
-[Notas de la versión](https://github.com/spcanales/LimpiaMac/releases/tag/v1.5.0) ·
-[SHA-256](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.0/LimpiaMac-1.5.0-universal.dmg.sha256)
+**[Descargar LimpiaMac 1.5.1 para macOS](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.1/LimpiaMac-1.5.1-universal.dmg)** ·
+[Notas de la versión](https://github.com/spcanales/LimpiaMac/releases/tag/v1.5.1) ·
+[SHA-256](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.1/LimpiaMac-1.5.1-universal.dmg.sha256)
 
 Un solo DMG para **Intel y Apple Silicon**. Requiere **macOS 13 Ventura o posterior**.
 
 ## Instalación
 
-1. Abre `LimpiaMac-1.5.0-universal.dmg` y arrastra **LimpiaMac** a **Aplicaciones**.
+1. Cierra la versión anterior si está abierta. Abre `LimpiaMac-1.5.1-universal.dmg` y arrastra
+   **LimpiaMac** a **Aplicaciones**. Si ya está instalada, reemplázala.
 2. Expulsa la imagen de disco y abre LimpiaMac desde **Aplicaciones**.
 3. El acceso total al disco es opcional. Puedes elegir **Ahora no** para empezar.
 
-> **Primera apertura:** la app tiene firma local *ad hoc*, sin Developer ID ni notarización
-> de Apple. Si macOS bloquea la apertura, revisa la [guía de Apple](https://support.apple.com/es-cl/guide/mac-help/mh40616/mac)
-> antes de decidir si confías en la descarga. También puedes [compilar desde el código fuente](#compilar-y-abrir).
+> **Firma y notarización:** la app y el DMG de la versión 1.5.1 están firmados con el
+> Developer ID de **Yotta Insurance Spa** y notarizados por Apple. macOS puede pedir
+> [confirmación al abrir la app por primera vez](https://support.apple.com/es-cl/102445).
 
 <details>
 <summary>Comprobar la integridad del DMG</summary>
@@ -25,10 +26,10 @@ Un solo DMG para **Intel y Apple Silicon**. Requiere **macOS 13 Ventura o poster
 Descarga el DMG y el archivo SHA-256 en la misma carpeta. Desde esa carpeta ejecuta:
 
 ```sh
-shasum -a 256 -c LimpiaMac-1.5.0-universal.dmg.sha256
+shasum -a 256 -c LimpiaMac-1.5.1-universal.dmg.sha256
 ```
 
-El resultado esperado es `LimpiaMac-1.5.0-universal.dmg: OK`.
+El resultado esperado es `LimpiaMac-1.5.1-universal.dmg: OK`.
 
 </details>
 
@@ -62,6 +63,21 @@ Si la copia de `dist` esta abierta, cierrala antes de reconstruir. No se reinici
 eliminan caches globales de iconos.
 También puedes abrir `Package.swift` con Xcode. El script de compilación no firma con
 Developer ID ni envía la app al servicio de notarización de Apple.
+
+### Preparar una distribución firmada
+
+Solo para quienes distribuyen la app. Requiere un certificado **Developer ID Application**
+con su clave privada y un perfil de `notarytool` del mismo equipo en el llavero. Sustituye
+estos dos nombres por los de tu entorno:
+
+```sh
+SIGN_IDENTITY="Developer ID Application: Nombre (TEAMID)" \
+NOTARY_PROFILE="nombre-del-perfil" ./scripts/release.sh
+```
+
+El script compila ambas arquitecturas, firma y envía la app y el DMG a Apple, adjunta
+los comprobantes y valida el paquete con Gatekeeper. Deja el DMG y su SHA-256 en `dist/`
+sin publicarlos. No sobrescribe un DMG existente de la misma versión.
 
 ## Motor y rendimiento (1.5.0)
 

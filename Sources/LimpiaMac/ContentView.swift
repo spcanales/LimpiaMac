@@ -112,7 +112,7 @@ struct ContentView: View {
             .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12))
             .help("Espacio del volumen que contiene tu carpeta de usuario. GB decimales; no incluye espacio purgable como libre.")
             Text((Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "LimpiaMac")
-                 + " " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.5.0") + " por sp001")
+                 + " " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.5.1") + " por sp001")
                 .font(.system(size: 10)).foregroundStyle(.white.opacity(0.35))
                 .padding(.top, 20).padding(.leading, 4)
         }
