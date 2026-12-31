@@ -3,20 +3,20 @@
 LimpiaMac analiza en paralelo las cachés y los archivos personales de tu Mac. Revisa cuánto
 ocupa cada categoría, compara duplicados y decide qué eliminar antes de confirmar.
 
-**[Descargar LimpiaMac 1.5.1 para macOS](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.1/LimpiaMac-1.5.1-universal.dmg)** ·
-[Notas de la versión](https://github.com/spcanales/LimpiaMac/releases/tag/v1.5.1) ·
-[SHA-256](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.1/LimpiaMac-1.5.1-universal.dmg.sha256)
+**[Descargar LimpiaMac 1.5.2 para macOS](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.2/LimpiaMac-1.5.2-universal.dmg)** ·
+[Notas de la versión](https://github.com/spcanales/LimpiaMac/releases/tag/v1.5.2) ·
+[SHA-256](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.2/LimpiaMac-1.5.2-universal.dmg.sha256)
 
 Un solo DMG para **Intel y Apple Silicon**. Requiere **macOS 13 Ventura o posterior**.
 
 ## Instalación
 
-1. Cierra la versión anterior si está abierta. Abre `LimpiaMac-1.5.1-universal.dmg` y arrastra
+1. Cierra la versión anterior si está abierta. Abre `LimpiaMac-1.5.2-universal.dmg` y arrastra
    **LimpiaMac** a **Aplicaciones**. Si ya está instalada, reemplázala.
 2. Expulsa la imagen de disco y abre LimpiaMac desde **Aplicaciones**.
 3. El acceso total al disco es opcional. Puedes elegir **Ahora no** para empezar.
 
-> **Firma y notarización:** la app y el DMG de la versión 1.5.1 están firmados con el
+> **Firma y notarización:** la app y el DMG de la versión 1.5.2 están firmados con el
 > Developer ID de **Yotta Insurance Spa** y notarizados por Apple. macOS puede pedir
 > [confirmación al abrir la app por primera vez](https://support.apple.com/es-cl/102445).
 
@@ -26,12 +26,24 @@ Un solo DMG para **Intel y Apple Silicon**. Requiere **macOS 13 Ventura o poster
 Descarga el DMG y el archivo SHA-256 en la misma carpeta. Desde esa carpeta ejecuta:
 
 ```sh
-shasum -a 256 -c LimpiaMac-1.5.1-universal.dmg.sha256
+shasum -a 256 -c LimpiaMac-1.5.2-universal.dmg.sha256
 ```
 
-El resultado esperado es `LimpiaMac-1.5.1-universal.dmg: OK`.
+El resultado esperado es `LimpiaMac-1.5.2-universal.dmg: OK`.
 
 </details>
+
+## Actualizaciones
+
+**Si usas la 1.5.1 o una versión anterior**, instala la 1.5.2 manualmente siguiendo los
+pasos de arriba. A partir de esta versión, LimpiaMac consulta en segundo plano el
+[catálogo firmado de GitHub](https://github.com/spcanales/LimpiaMac/releases/latest/download/appcast.xml)
+al abrir la app. Si hay una versión estable compatible más reciente, puedes instalarla,
+posponerla u omitirla. No se descargan ni se instalan actualizaciones sin tu confirmación.
+
+En el menú **LimpiaMac**, usa **Buscar actualizaciones…** para comprobarlo manualmente
+o desmarca **Buscar actualizaciones al iniciar** para desactivar las consultas automáticas.
+La consulta no envía tus archivos ni los resultados del análisis. Puedes usar la app sin conexión.
 
 ## Capturas
 
@@ -46,8 +58,9 @@ El resultado esperado es `LimpiaMac-1.5.1-universal.dmg: OK`.
 ## Compilar y abrir
 
 La aplicación está escrita en Swift y SwiftUI. Requiere Xcode o las Command Line Tools con
-Swift 5.9 o posterior. Sin dependencias externas. El script `limpiaMacPro.sh` se puede usar
-de forma independiente.
+Swift 5.9 o posterior. La primera compilación descarga [Sparkle](https://sparkle-project.org/)
+mediante SwiftPM y comprueba el SHA-256 fijado en `Package.swift`. El script
+`limpiaMacPro.sh` se puede usar de forma independiente.
 
 ```sh
 ./scripts/build_app.sh
@@ -67,8 +80,10 @@ Developer ID ni envía la app al servicio de notarización de Apple.
 ### Preparar una distribución firmada
 
 Solo para quienes distribuyen la app. Requiere un certificado **Developer ID Application**
-con su clave privada y un perfil de `notarytool` del mismo equipo en el llavero. Sustituye
-estos dos nombres por los de tu entorno:
+con su clave privada, un perfil de `notarytool` del mismo equipo y la clave de Sparkle
+de `cl.limpiamac.desktop` en el llavero. La clave pública debe coincidir con `SUPublicEDKey`
+en `Resources/Info.plist`. Incrementa tanto `CFBundleShortVersionString` como `CFBundleVersion`
+en cada versión: Sparkle compara el número de compilación. Sustituye los nombres de ejemplo:
 
 ```sh
 SIGN_IDENTITY="Developer ID Application: Nombre (TEAMID)" \
@@ -76,8 +91,10 @@ NOTARY_PROFILE="nombre-del-perfil" ./scripts/release.sh
 ```
 
 El script compila ambas arquitecturas, firma y envía la app y el DMG a Apple, adjunta
-los comprobantes y valida el paquete con Gatekeeper. Deja el DMG y su SHA-256 en `dist/`
-sin publicarlos. No sobrescribe un DMG existente de la misma versión.
+los comprobantes y valida el paquete con Gatekeeper. Después firma el DMG final y el
+catálogo con Sparkle. Publica juntos el DMG, su `.sha256` y `appcast.xml` de `dist/` en
+la versión estable `vX.Y.Z` de GitHub, marcada como última versión. No edites el XML firmado.
+El script no publica ni sobrescribe un DMG existente de la misma versión.
 
 ## Motor y rendimiento (1.5.0)
 

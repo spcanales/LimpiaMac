@@ -6,7 +6,8 @@ cd "$PROJECT_DIR"
 export CLANG_MODULE_CACHE_PATH="$PROJECT_DIR/.build/ModuleCache"
 export SWIFTPM_MODULECACHE_OVERRIDE="$PROJECT_DIR/.build/ModuleCache"
 
-SWIFT_OPTIONS=(--disable-sandbox --scratch-path "$PROJECT_DIR/.build"
+SCRATCH_PATH="$PROJECT_DIR/.build"
+SWIFT_OPTIONS=(--disable-sandbox --scratch-path "$SCRATCH_PATH"
   --cache-path "$PROJECT_DIR/.build/cache" --config-path "$PROJECT_DIR/.build/config"
   --security-path "$PROJECT_DIR/.build/security")
 unset LIMPIAMAC_RUST
@@ -47,8 +48,10 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 # Finder must never see an incomplete bundle without its final icon and signature.
-mkdir -p "$STAGED_APP/Contents/MacOS" "$STAGED_APP/Contents/Resources"
+mkdir -p "$STAGED_APP/Contents/MacOS" "$STAGED_APP/Contents/Resources" "$STAGED_APP/Contents/Frameworks"
 cp "$BIN_DIR/LimpiaMac" "$STAGED_APP/Contents/MacOS/LimpiaMac"
+ditto "$BIN_DIR/Sparkle.framework" "$STAGED_APP/Contents/Frameworks/Sparkle.framework"
+cp "$SCRATCH_PATH"/artifacts/*/Sparkle/LICENSE "$STAGED_APP/Contents/Resources/Sparkle-LICENSE.txt"
 if [[ "${1:-}" == "--universal" ]]; then
   ARCHS="$(lipo -archs "$STAGED_APP/Contents/MacOS/LimpiaMac")"
   if [[ " $ARCHS " != *" arm64 "* || " $ARCHS " != *" x86_64 "* ]]; then

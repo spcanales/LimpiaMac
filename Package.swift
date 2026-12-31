@@ -7,7 +7,13 @@ let package = Package(
     products: [.executable(name: "LimpiaMac", targets: ["LimpiaMac"])],
     targets: [
         .target(name: "LimpiaMacCore"),
-        .executableTarget(name: "LimpiaMac", dependencies: ["LimpiaMacCore"]),
+        .binaryTarget(
+            name: "Sparkle",
+            url: "https://github.com/sparkle-project/Sparkle/releases/download/2.11.2/Sparkle-for-Swift-Package-Manager.zip",
+            checksum: "0510ce38ba0f7404ea1898c90eb6126990f995fca74e6d0e6145651e5896fa68"
+        ),
+        .executableTarget(name: "LimpiaMac", dependencies: ["LimpiaMacCore", "Sparkle"],
+                          linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
         .testTarget(name: "LimpiaMacCoreTests", dependencies: ["LimpiaMacCore"])
     ]
 )

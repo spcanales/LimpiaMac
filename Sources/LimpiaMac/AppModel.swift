@@ -59,6 +59,11 @@ final class AppModel: ObservableObject {
     private var cancellation: CancellationFlag?
     private var generation = UUID()
 
+    var updateBlocked: Bool {
+        busy || purging || showDiskAccessGuide || showCleanupConfirmation ||
+        showDuplicatesConfirmation || showReviewConfirmation || showMemoryConfirmation
+    }
+
     private var cleanupCandidates: [CategoryScan] { scan?.visibleCleanupCategories ?? [] }
     private var selectableCategoryIDs: Set<String> { scan?.availableIDs(activity: applicationActivity) ?? [] }
     var selectedBytes: Int64 {

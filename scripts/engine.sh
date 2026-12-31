@@ -4,7 +4,8 @@ engine_options() {
     local variant="$1"
     export CLANG_MODULE_CACHE_PATH="$PWD/.build/ModuleCache"
     export SWIFTPM_MODULECACHE_OVERRIDE="$CLANG_MODULE_CACHE_PATH"
-    SWIFT_OPTIONS=(--disable-sandbox --scratch-path "$PWD/.build/$variant"
+    SCRATCH_PATH="$PWD/.build/$variant"
+    SWIFT_OPTIONS=(--disable-sandbox --scratch-path "$SCRATCH_PATH"
         --cache-path "$PWD/.build/cache" --config-path "$PWD/.build/config"
         --security-path "$PWD/.build/security")
     unset LIMPIAMAC_RUST

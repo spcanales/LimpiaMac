@@ -4,6 +4,7 @@ import SwiftUI
 struct LimpiaMacApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @StateObject private var model = AppModel()
+    @StateObject private var updates = UpdateController()
 
     var body: some Scene {
         Window("LimpiaMac", id: "main") {
@@ -11,11 +12,25 @@ struct LimpiaMacApp: App {
                 .frame(minWidth: 960, minHeight: 680)
                 .preferredColorScheme(.light)
                 .onAppear { delegate.model = model; model.refreshSystemMetrics() }
+                .task(id: model.updateBlocked) {
+                    guard !model.updateBlocked, UserDefaults.standard.bool(forKey: "diskAccessGuideSeen") else { return }
+                    updates.startOrResume(model: model)
+                }
         }
         .defaultSize(width: 1160, height: 790)
         .windowStyle(.hiddenTitleBar)
         .commands {
             CommandGroup(replacing: .newItem) {}
+            CommandGroup(after: .appInfo) {
+                if updates.isAvailable {
+                    Button("Buscar actualizaciones…") { updates.check() }
+                        .disabled(!updates.canCheck || model.updateBlocked)
+                    Toggle("Buscar actualizaciones al iniciar", isOn: Binding(
+                        get: { updates.automaticChecks },
+                        set: { updates.setAutomaticChecks($0) }))
+                    Divider()
+                }
+            }
             CommandMenu("Limpieza") {
                 Button("Analizar") {
                     if model.section == .duplicates { model.analyzeDuplicates() }
