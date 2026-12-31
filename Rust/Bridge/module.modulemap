@@ -1,0 +1,4 @@
+module LimpiaMacRust {
+    header "engine.h"
+    export *
+}

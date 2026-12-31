@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key><string>LimpiaMac</string>
+    <key>CFBundleIdentifier</key><string>cl.limpiamac.desktop</string>
+    <key>CFBundleName</key><string>LimpiaMac</string>
+    <key>CFBundleDisplayName</key><string>LimpiaMac</string>
+    <key>CFBundleDevelopmentRegion</key><string>es</string>
+    <key>CFBundleLocalizations</key><array><string>es</string></array>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.5.0</string>
+    <key>CFBundleVersion</key><string>10</string>
+    <key>NSDesktopFolderUsageDescription</key><string>Busca archivos grandes y duplicados en tu Escritorio para que puedas revisarlos.</string>
+    <key>NSDocumentsFolderUsageDescription</key><string>Busca archivos grandes y duplicados en Documentos para que puedas revisarlos.</string>
+    <key>NSDownloadsFolderUsageDescription</key><string>Detecta instaladores, descargas antiguas y duplicados para que puedas revisarlos.</string>
+    <key>NSRemovableVolumesUsageDescription</key><string>Revisa los archivos de las unidades externas que elijas.</string>
+    <key>CFBundleIconFile</key><string>AppIcon.icns</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSHumanReadableCopyright</key><string>LimpiaMac</string>
+</dict>
+</plist>

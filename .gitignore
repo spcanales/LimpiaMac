@@ -1,0 +1,6 @@
+.build/
+dist/
+.DS_Store
+.swiftpm/
+Rust/target/
+docs/*.local.md
