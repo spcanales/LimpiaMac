@@ -1,11 +1,52 @@
 # LimpiaMac
 
-Aplicacion nativa para macOS 13 o posterior, escrita en Swift y SwiftUI.
-El script `limpiaMacPro.sh` permanece disponible de forma independiente.
+LimpiaMac analiza en paralelo las cachés y los archivos personales de tu Mac. Revisa cuánto
+ocupa cada categoría, compara duplicados y decide qué eliminar antes de confirmar.
+
+**[Descargar LimpiaMac 1.5.0 para macOS](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.0/LimpiaMac-1.5.0-universal.dmg)** ·
+[Notas de la versión](https://github.com/spcanales/LimpiaMac/releases/tag/v1.5.0) ·
+[SHA-256](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.0/LimpiaMac-1.5.0-universal.dmg.sha256)
+
+Un solo DMG para **Intel y Apple Silicon**. Requiere **macOS 13 Ventura o posterior**.
+
+## Instalación
+
+1. Abre `LimpiaMac-1.5.0-universal.dmg` y arrastra **LimpiaMac** a **Aplicaciones**.
+2. Expulsa la imagen de disco y abre LimpiaMac desde **Aplicaciones**.
+3. El acceso total al disco es opcional. Puedes elegir **Ahora no** para empezar.
+
+> **Primera apertura:** la app tiene firma local *ad hoc*, sin Developer ID ni notarización
+> de Apple. Si macOS bloquea la apertura, revisa la [guía de Apple](https://support.apple.com/es-cl/guide/mac-help/mh40616/mac)
+> antes de decidir si confías en la descarga. También puedes [compilar desde el código fuente](#compilar-y-abrir).
+
+<details>
+<summary>Comprobar la integridad del DMG</summary>
+
+Descarga el DMG y el archivo SHA-256 en la misma carpeta. Desde esa carpeta ejecuta:
+
+```sh
+shasum -a 256 -c LimpiaMac-1.5.0-universal.dmg.sha256
+```
+
+El resultado esperado es `LimpiaMac-1.5.0-universal.dmg: OK`.
+
+</details>
+
+## Capturas
+
+![Limpieza: espacio estimado por categoría y detalle de los archivos seleccionados](docs/imagenes/limpieza.png)
+
+| Revisar archivos | Comparar duplicados | Consultar memoria |
+| :---: | :---: | :---: |
+| [![Archivos grandes y descargas antiguas](docs/imagenes/archivos.png)](docs/imagenes/archivos.png) | [![Copias idénticas y copia que se conserva](docs/imagenes/duplicados.png)](docs/imagenes/duplicados.png) | [![RAM libre, purgable y comprimida](docs/imagenes/memoria.png)](docs/imagenes/memoria.png) |
+
+*Interfaz de la versión 1.5.0 con datos de ejemplo. Pulsa las miniaturas para ampliarlas.*
 
 ## Compilar y abrir
 
-Requiere Xcode o las Command Line Tools con Swift 5.9 o posterior. Sin dependencias externas.
+La aplicación está escrita en Swift y SwiftUI. Requiere Xcode o las Command Line Tools con
+Swift 5.9 o posterior. Sin dependencias externas. El script `limpiaMacPro.sh` se puede usar
+de forma independiente.
 
 ```sh
 ./scripts/build_app.sh
@@ -19,8 +60,8 @@ Prepara el bundle completo fuera de `dist`, valida el icono ICNS y la firma ante
 la app anterior, y actualiza su registro local para que Finder reconozca el icono correcto.
 Si la copia de `dist` esta abierta, cierrala antes de reconstruir. No se reinicia Finder ni se
 eliminan caches globales de iconos.
-Tambien puedes abrir `Package.swift` con Xcode. Para distribuir a otros Macs se requiere preparar
-la firma Developer ID y notarizacion; la firma local no las reemplaza.
+También puedes abrir `Package.swift` con Xcode. El script de compilación no firma con
+Developer ID ni envía la app al servicio de notarización de Apple.
 
 ## Motor y rendimiento (1.5.0)
 
