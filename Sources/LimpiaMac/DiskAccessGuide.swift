@@ -32,7 +32,7 @@ struct DiskAccessGuide: View {
                 .buttonStyle(.plain).fontWeight(.semibold).foregroundStyle(Palette.green).padding(.leading, 34)
                 step(3, "Si cambias el permiso, cierra y vuelve a abrir LimpiaMac. Repite el análisis para actualizar los resultados.")
             }
-            .padding(18).background(.white.opacity(0.75), in: RoundedRectangle(cornerRadius: 12))
+            .padding(18).background(Palette.surface.opacity(0.75), in: RoundedRectangle(cornerRadius: 12))
             if settingsUnavailable {
                 Text("No se pudieron abrir los ajustes. Sigue los pasos desde el menú Apple.")
                     .foregroundStyle(Palette.accent)

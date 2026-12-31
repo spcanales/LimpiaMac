@@ -103,7 +103,7 @@ struct DuplicatesView: View {
             Text("Sin bibliotecas de apps, paquetes, carpetas ocultas, enlaces ni archivos solo en la nube.")
                 .font(.system(size: 10)).foregroundStyle(Palette.muted)
         }
-        .padding(14).background(.white.opacity(0.65), in: RoundedRectangle(cornerRadius: 10))
+        .padding(14).background(Palette.surface.opacity(0.65), in: RoundedRectangle(cornerRadius: 10))
         .disabled(locked)
     }
 
@@ -161,7 +161,7 @@ struct DuplicatesView: View {
                         }
                     }
                 }
-                .background(.white.opacity(0.65))
+                .background(Palette.surface.opacity(0.65))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Palette.line, lineWidth: 1))
             }

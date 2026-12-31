@@ -10,7 +10,6 @@ struct LimpiaMacApp: App {
         Window("LimpiaMac", id: "main") {
             ContentView(model: model)
                 .frame(minWidth: 960, minHeight: 680)
-                .preferredColorScheme(.light)
                 .onAppear { delegate.model = model; model.refreshSystemMetrics() }
                 .task(id: model.updateBlocked) {
                     guard !model.updateBlocked, UserDefaults.standard.bool(forKey: "diskAccessGuideSeen") else { return }

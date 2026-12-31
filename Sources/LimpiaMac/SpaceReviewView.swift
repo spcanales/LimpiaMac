@@ -112,7 +112,7 @@ struct SpaceReviewView: View {
                         }
                     }
                 }
-                .background(.white.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
+                .background(Palette.surface.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
             }
             if !review.issues.isEmpty {
                 Button("\(review.issues.count) incidencias. Ver en Actividad") { model.section = .activity }

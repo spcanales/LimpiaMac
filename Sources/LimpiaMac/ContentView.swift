@@ -2,15 +2,6 @@ import SwiftUI
 import Combine
 import LimpiaMacCore
 
-enum Palette {
-    static let paper = Color(red: 0.97, green: 0.96, blue: 0.93)
-    static let ink = Color(red: 0.13, green: 0.21, blue: 0.18)
-    static let green = Color(red: 0.21, green: 0.39, blue: 0.31)
-    static let muted = Color(red: 0.43, green: 0.47, blue: 0.42)
-    static let line = Color(red: 0.86, green: 0.87, blue: 0.82)
-    static let accent = Color(red: 0.83, green: 0.38, blue: 0.25)
-}
-
 struct ContentView: View {
     @ObservedObject var model: AppModel
     @State private var showOptions = false
@@ -90,7 +81,10 @@ struct ContentView: View {
                 .buttonStyle(.plain).padding(.bottom, 5)
                 .foregroundStyle(model.section == section ? .white : .white.opacity(0.62))
             }
-            Spacer()
+            Spacer(minLength: 10)
+            AppearanceControl()
+                .padding(.horizontal, 5)
+                .padding(.bottom, 17)
             VStack(alignment: .leading, spacing: 10) {
                 Image(systemName: "internaldrive").font(.system(size: 21))
                 Text(Host.current().localizedName ?? "Mi Mac").font(.system(size: 12, weight: .medium)).lineLimit(2)
@@ -112,14 +106,14 @@ struct ContentView: View {
             .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12))
             .help("Espacio del volumen que contiene tu carpeta de usuario. GB decimales; no incluye espacio purgable como libre.")
             Text((Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "LimpiaMac")
-                 + " " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.5.2") + " por sp001")
-                .font(.system(size: 10)).foregroundStyle(.white.opacity(0.35))
+                 + " " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.5.3") + " por sp001")
+                .font(.system(size: 10)).foregroundStyle(.white.opacity(0.60))
                 .padding(.top, 20).padding(.leading, 4)
         }
         .padding(.horizontal, 18).padding(.top, 52).padding(.bottom, 24)
         .frame(width: 214)
         .foregroundStyle(.white)
-        .background(LinearGradient(colors: [Palette.ink, Color(red: 0.10, green: 0.17, blue: 0.14)],
+        .background(LinearGradient(colors: [Palette.sidebarTop, Palette.sidebarBottom],
                                    startPoint: .topLeading, endPoint: .bottomTrailing))
     }
 
@@ -179,7 +173,7 @@ struct ContentView: View {
                     }.font(.system(size: 12))
                     ProgressView(value: model.progress.fraction)
                 }
-                .padding(18).background(.white.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
+                .padding(18).background(Palette.surface.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
                 .padding(.horizontal, 30).padding(.bottom, 20)
             }
 
@@ -226,7 +220,7 @@ struct ContentView: View {
             ZStack {
                 Circle().stroke(Palette.line, lineWidth: 1).frame(width: 164, height: 164)
                 Circle().stroke(Palette.line.opacity(0.5), lineWidth: 1).frame(width: 202, height: 202)
-                Circle().fill(LinearGradient(colors: [.white, Color(red: 0.88, green: 0.92, blue: 0.85)],
+                Circle().fill(LinearGradient(colors: [Palette.surface, Palette.disc],
                                             startPoint: .topLeading, endPoint: .bottomTrailing))
                     .frame(width: 132, height: 132)
                 Image(systemName: "externaldrive.badge.checkmark")
@@ -287,7 +281,7 @@ struct ContentView: View {
                         .padding(1)
                     }
                     .frame(minWidth: 280)
-                    .background(.white.opacity(0.65))
+                    .background(Palette.surface.opacity(0.65))
                     detailPanel.frame(minWidth: 230, idealWidth: 275, maxWidth: 335)
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -322,7 +316,7 @@ struct ContentView: View {
                 .multilineTextAlignment(.center).frame(maxWidth: 380)
         }
         .padding(24).frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.white.opacity(0.65))
+        .background(Palette.surface.opacity(0.65))
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Palette.line, lineWidth: 1))
     }
@@ -458,7 +452,7 @@ struct ContentView: View {
             .buttonStyle(ActionButtonStyle()).disabled(!model.canClean)
         }
         .padding(.horizontal, 30).padding(.vertical, 19)
-        .background(.white.opacity(0.6))
+        .background(Palette.surface.opacity(0.6))
         .overlay(alignment: .top) { Rectangle().fill(Palette.line).frame(height: 1) }
     }
 
@@ -511,7 +505,7 @@ struct ContentView: View {
                             metric("Respaldada por archivos", DisplaySize.bytes(ram.fileBacked))
                         }.frame(maxWidth: .infinity)
                     }
-                    .padding(26).background(.white.opacity(0.75), in: RoundedRectangle(cornerRadius: 16))
+                    .padding(26).background(Palette.surface.opacity(0.75), in: RoundedRectangle(cornerRadius: 16))
                 }
                 if let error = model.memoryError { notice(error) }
                 VStack(alignment: .leading, spacing: 14) {
@@ -539,7 +533,7 @@ struct ContentView: View {
                         }
                         Text("La actividad de otras aplicaciones tambien influye en la diferencia.")
                             .font(.system(size: 10)).foregroundStyle(Palette.muted)
-                    }.padding(24).background(.white.opacity(0.65), in: RoundedRectangle(cornerRadius: 14))
+                    }.padding(24).background(Palette.surface.opacity(0.65), in: RoundedRectangle(cornerRadius: 14))
                 }
             }.padding(30)
         }
@@ -589,7 +583,7 @@ struct ContentView: View {
                     }
                 }
             }
-            .background(.white.opacity(0.65), in: RoundedRectangle(cornerRadius: 14))
+            .background(Palette.surface.opacity(0.65), in: RoundedRectangle(cornerRadius: 14))
         }.padding(30)
     }
 
@@ -645,7 +639,7 @@ struct ActionButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.system(size: 12, weight: .semibold))
             .padding(.horizontal, 18).padding(.vertical, 13)
-            .foregroundStyle(primary ? .white : Palette.green)
+            .foregroundStyle(primary ? Palette.onGreen : Palette.green)
             .background(primary ? Palette.green : Palette.green.opacity(0.08),
                         in: RoundedRectangle(cornerRadius: 9))
             .opacity(enabled ? (configuration.isPressed ? 0.75 : 1) : 0.35)

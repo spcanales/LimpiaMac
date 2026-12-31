@@ -3,20 +3,20 @@
 LimpiaMac analiza en paralelo las cachés y los archivos personales de tu Mac. Revisa cuánto
 ocupa cada categoría, compara duplicados y decide qué eliminar antes de confirmar.
 
-**[Descargar LimpiaMac 1.5.2 para macOS](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.2/LimpiaMac-1.5.2-universal.dmg)** ·
-[Notas de la versión](https://github.com/spcanales/LimpiaMac/releases/tag/v1.5.2) ·
-[SHA-256](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.2/LimpiaMac-1.5.2-universal.dmg.sha256)
+**[Descargar LimpiaMac 1.5.3 para macOS](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.3/LimpiaMac-1.5.3-universal.dmg)** ·
+[Notas de la versión](https://github.com/spcanales/LimpiaMac/releases/tag/v1.5.3) ·
+[SHA-256](https://github.com/spcanales/LimpiaMac/releases/download/v1.5.3/LimpiaMac-1.5.3-universal.dmg.sha256)
 
 Un solo DMG para **Intel y Apple Silicon**. Requiere **macOS 13 Ventura o posterior**.
 
 ## Instalación
 
-1. Cierra la versión anterior si está abierta. Abre `LimpiaMac-1.5.2-universal.dmg` y arrastra
+1. Cierra la versión anterior si está abierta. Abre `LimpiaMac-1.5.3-universal.dmg` y arrastra
    **LimpiaMac** a **Aplicaciones**. Si ya está instalada, reemplázala.
 2. Expulsa la imagen de disco y abre LimpiaMac desde **Aplicaciones**.
 3. El acceso total al disco es opcional. Puedes elegir **Ahora no** para empezar.
 
-> **Firma y notarización:** la app y el DMG de la versión 1.5.2 están firmados con el
+> **Firma y notarización:** la app y el DMG de la versión 1.5.3 están firmados con el
 > Developer ID de **Yotta Insurance Spa** y notarizados por Apple. macOS puede pedir
 > [confirmación al abrir la app por primera vez](https://support.apple.com/es-cl/102445).
 
@@ -26,17 +26,19 @@ Un solo DMG para **Intel y Apple Silicon**. Requiere **macOS 13 Ventura o poster
 Descarga el DMG y el archivo SHA-256 en la misma carpeta. Desde esa carpeta ejecuta:
 
 ```sh
-shasum -a 256 -c LimpiaMac-1.5.2-universal.dmg.sha256
+shasum -a 256 -c LimpiaMac-1.5.3-universal.dmg.sha256
 ```
 
-El resultado esperado es `LimpiaMac-1.5.2-universal.dmg: OK`.
+El resultado esperado es `LimpiaMac-1.5.3-universal.dmg: OK`.
 
 </details>
 
 ## Actualizaciones
 
-**Si usas la 1.5.1 o una versión anterior**, instala la 1.5.2 manualmente siguiendo los
-pasos de arriba. A partir de esta versión, LimpiaMac consulta en segundo plano el
+**Si usas la 1.5.2**, abre LimpiaMac y acepta la actualización a la 1.5.3. Si usas la
+1.5.1 o una versión anterior, instala la 1.5.3 manualmente siguiendo los pasos de arriba.
+
+Desde la 1.5.2, LimpiaMac consulta en segundo plano el
 [catálogo firmado de GitHub](https://github.com/spcanales/LimpiaMac/releases/latest/download/appcast.xml)
 al abrir la app. Si hay una versión estable compatible más reciente, puedes instalarla,
 posponerla u omitirla. No se descargan ni se instalan actualizaciones sin tu confirmación.
@@ -45,15 +47,24 @@ En el menú **LimpiaMac**, usa **Buscar actualizaciones…** para comprobarlo ma
 o desmarca **Buscar actualizaciones al iniciar** para desactivar las consultas automáticas.
 La consulta no envía tus archivos ni los resultados del análisis. Puedes usar la app sin conexión.
 
+## Apariencia
+
+LimpiaMac sigue los cambios de apariencia de macOS de forma predeterminada. Para elegir
+un tema solo para la app, activa o desactiva **Modo oscuro** en la barra lateral.
+Tu elección se conserva al cerrar la app. Pulsa **Seguir al sistema** para volver al modo automático.
+
 ## Capturas
 
-![Limpieza: espacio estimado por categoría y detalle de los archivos seleccionados](docs/imagenes/limpieza.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/imagenes/limpieza-oscura.png">
+  <img alt="Limpieza: espacio estimado por categoría y detalle de los archivos seleccionados" src="docs/imagenes/limpieza.png">
+</picture>
 
 | Revisar archivos | Comparar duplicados | Consultar memoria |
 | :---: | :---: | :---: |
 | [![Archivos grandes y descargas antiguas](docs/imagenes/archivos.png)](docs/imagenes/archivos.png) | [![Copias idénticas y copia que se conserva](docs/imagenes/duplicados.png)](docs/imagenes/duplicados.png) | [![RAM libre, purgable y comprimida](docs/imagenes/memoria.png)](docs/imagenes/memoria.png) |
 
-*Interfaz de la versión 1.5.0 con datos de ejemplo. Pulsa las miniaturas para ampliarlas.*
+*Interfaz de la versión 1.5.3 con datos de ejemplo. Pulsa las miniaturas para ampliarlas.*
 
 ## Compilar y abrir
 
